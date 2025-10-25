@@ -1,0 +1,26 @@
+<div class="tickets-container">
+  <h2 class="tickets-title">🎟️ My Booked Tickets</h2>
+  
+  <div class="tickets-grid" *ngIf="tickets.length > 0; else noTickets">
+    <div class="ticket-card" *ngFor="let ticket of tickets">
+      <img [src]="ticket.img" [alt]="ticket.eventTitle" class="ticket-img" />
+      <div class="ticket-info">
+        <h3>{{ ticket.eventTitle }}</h3>
+        <p><strong>Date:</strong> {{ ticket.date }}</p>
+        <p><strong>Location:</strong> {{ ticket.location }}</p>
+        <p><strong>Quantity:</strong> {{ ticket.quantity }} ticket(s)</p>
+        <p><strong>Amount:</strong> <span class="amount">{{ ticket.amount }}</span></p>
+        <span class="status-badge" [ngClass]="{'confirmed': ticket.status === 'Confirmed', 'pending': ticket.status === 'Pending'}">
+          {{ ticket.status }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noTickets>
+    <div class="no-tickets">
+      <p>You haven't booked any tickets yet.</p>
+      <button class="btn-explore" routerLink="/events">Explore Events</button>
+    </div>
+  </ng-template>
+</div>

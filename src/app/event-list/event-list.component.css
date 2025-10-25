@@ -1,0 +1,122 @@
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 2rem;
+  padding: 2rem 2vw;
+  background: #f8fafc;
+}
+
+/* Shared card styling */
+.event-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.13);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.3s, transform 0.24s, border 0.24s;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+}
+.event-card:hover {
+  box-shadow: 0 8px 34px rgba(255,100,100,0.16);
+  transform: translateY(-6px) scale(1.035);
+  border: 2.5px solid #f84b81;
+}
+
+.img-wrap {
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+  position: relative;
+  background: #000;
+}
+
+/* Full width image */
+.card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: 
+    transform 0.3s ease,
+    filter 0.23s;
+}
+
+/* On hover, add slight zoom and brightness */
+.event-card:hover .card-img {
+  filter: brightness(1.1) saturate(1.1);
+  transform: scale(1.05);
+}
+
+/* Info styling */
+.event-details {
+  padding: 1.3rem 1.2rem 1.4rem 1.2rem;
+  color: #232323;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.event-details h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #222;
+}
+
+.date, .location {
+  font-size: 1.02rem;
+  color: #52556e;
+  margin: 0 0 0.2rem 0;
+}
+
+/* Amount/Price styling */
+.amount {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0.5rem 0;
+  color: #ff6136;
+  padding: 0.3rem 0.8rem;
+  background: rgba(255, 97, 54, 0.1);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 97, 54, 0.2);
+}
+
+.amount.free {
+  color: #28a745;
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.event-action {
+  margin-top: 0.8rem;
+  padding: 10px 24px;
+  background: linear-gradient(90deg, #ff8800, #f84b81 80%);
+  border: none;
+  border-radius: 22px;
+  color: white;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 3px 22px rgba(250,42,121,0.09);
+  cursor: pointer;
+  transition: background 0.22s, transform 0.18s;
+}
+.event-action:hover {
+  background: linear-gradient(90deg, #f84b81, #ff8800 85%);
+  transform: scale(1.07);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .event-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .img-wrap {
+    height: 380px;
+  }
+}

@@ -1,0 +1,134 @@
+.tickets-container {
+  max-width: 1400px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #f8fafc;
+  min-height: 60vh;
+}
+
+.tickets-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ff6230;
+  margin-bottom: 2.5rem;
+}
+
+.tickets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); /* Same as event grid */
+  gap: 2rem;
+}
+
+.ticket-card {
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s;
+  border: 2.5px solid transparent;
+  cursor: pointer;
+}
+
+.ticket-card:hover {
+  transform: translateY(-6px) scale(1.035);
+  box-shadow: 0 8px 34px rgba(255, 100, 100, 0.16);
+  border: 2.5px solid #f84b81;
+}
+
+/* Large image container matching event grid style */
+.ticket-img {
+  width: 100%;
+  height: 450px; /* Same as event grid */
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease, filter 0.23s;
+}
+
+.ticket-card:hover .ticket-img {
+  filter: brightness(1.1) saturate(1.1);
+  transform: scale(1.05);
+}
+
+.ticket-info {
+  padding: 1.3rem 1.2rem 1.4rem 1.2rem;
+  text-align: center;
+}
+
+.ticket-info h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #222;
+}
+
+.ticket-info p {
+  margin: 0.2rem 0;
+  font-size: 1.02rem;
+  color: #52556e;
+}
+
+.amount {
+  color: #ff6136;
+  font-weight: 700;
+}
+
+.status-badge {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.status-badge.confirmed {
+  background: rgba(54, 235, 142, 0.15);
+  color: #28a745;
+  border: 1px solid rgba(54, 235, 142, 0.3);
+}
+
+.status-badge.pending {
+  background: rgba(255, 153, 0, 0.15);
+  color: #ff9900;
+  border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+.no-tickets {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.no-tickets p {
+  font-size: 1.3rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.btn-explore {
+  background: linear-gradient(90deg, #ff8800, #fe346e);
+  color: white;
+  border: none;
+  padding: 0.8rem 2rem;
+  border-radius: 24px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.btn-explore:hover {
+  transform: scale(1.05);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .tickets-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+  .ticket-img {
+    height: 380px;
+  }
+}

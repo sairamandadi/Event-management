@@ -1,0 +1,13 @@
+/* You can add global styles to this file, and also import other style files */
+.page-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.content-wrap {
+  flex: 1 0 auto;
+}
+footer {
+  flex-shrink: 0;
+  /* plus your other footer CSS styles here */
+}

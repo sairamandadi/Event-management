@@ -1,0 +1,128 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="auth-title">
+      {{ isLoginMode ? '🎟️ Welcome Back!' : isForgotMode ? '🔐 Reset Password' : '🎉 Join TillyEvents' }}
+    </h2>
+    <p class="auth-subtitle">
+      {{ isLoginMode ? 'Login to explore amazing events' : isForgotMode ? 'Enter your email to reset password' : 'Create your account to get started' }}
+    </p>
+
+    <!-- Register Form -->
+    <form *ngIf="!isLoginMode && !isForgotMode" (ngSubmit)="register()" class="auth-form">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input 
+          type="text" 
+          id="name"
+          [(ngModel)]="user.name" 
+          name="name" 
+          placeholder="Enter your name" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email"
+          [(ngModel)]="user.email" 
+          name="email" 
+          placeholder="Enter your email" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password"
+          [(ngModel)]="user.password" 
+          name="password" 
+          placeholder="Create a password" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" class="btn-submit">Create Account</button>
+    </form>
+
+    <!-- Login Form -->
+    <form *ngIf="isLoginMode && !isForgotMode" (ngSubmit)="login()" class="auth-form">
+      <div class="form-group">
+        <label for="loginEmail">Email Address</label>
+        <input 
+          type="email" 
+          id="loginEmail"
+          [(ngModel)]="loginData.email" 
+          name="loginEmail" 
+          placeholder="Enter your email" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input 
+          type="password" 
+          id="loginPassword"
+          [(ngModel)]="loginData.password" 
+          name="loginPassword" 
+          placeholder="Enter your password" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <div class="forgot-link-container">
+        <a (click)="showForgotPassword()" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn-submit">Login</button>
+    </form>
+
+    <!-- Forgot Password Form -->
+    <form *ngIf="isForgotMode" (ngSubmit)="resetPassword()" class="auth-form">
+      <div class="form-group">
+        <label for="forgotEmail">Email Address</label>
+        <input 
+          type="email" 
+          id="forgotEmail"
+          [(ngModel)]="forgotEmail" 
+          name="forgotEmail" 
+          placeholder="Enter your registered email" 
+          required 
+          class="form-input"
+        />
+      </div>
+
+      <button type="submit" class="btn-submit">Reset Password</button>
+      <button type="button" (click)="backToLogin()" class="btn-back">Back to Login</button>
+    </form>
+
+    <!-- Toggle between Login/Register -->
+    <div class="auth-toggle" *ngIf="!isForgotMode">
+      <p *ngIf="!isLoginMode">
+        Already have an account? 
+        <a (click)="toggleMode()" class="toggle-link">Login here</a>
+      </p>
+      <p *ngIf="isLoginMode">
+        Don't have an account? 
+        <a (click)="toggleMode()" class="toggle-link">Register here</a>
+      </p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div *ngIf="successMessage" class="success-message">
+      {{ successMessage }}
+    </div>
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+  </div>
+</div>

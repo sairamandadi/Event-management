@@ -1,0 +1,62 @@
+.navbar {
+  background: linear-gradient(90deg, #007bff 0%,#fe346e 100%);
+  padding: 1.1rem 3vw 1rem 3vw;
+  border-radius: 14px;
+  margin: 0.5rem auto 2rem auto;
+  box-shadow: 0 2px 18px rgba(42,50,74,0.13);
+  display: flex;
+  justify-content: center;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 2.1rem;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-list li a {
+  color: #fff;
+  position: relative;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.13rem;
+  padding: 0.48em 1.4em;
+  transition: color 0.16s, background 0.16s;
+  border-radius: 24px;
+  letter-spacing: 0.03em;
+  display: block;
+}
+
+.nav-list li a.active-link,
+.nav-list li a:hover {
+  color: #222;
+  background: linear-gradient(90deg, #ff9900 40%, #fe346e 120%);
+  box-shadow: 0 2px 10px rgba(255,153,0,0.17);
+  text-decoration: none;
+}
+
+/* Optional extra highlight underline for hover/active */
+.nav-list li a:hover::after {
+  content: "";
+  display: block;
+  margin: 0 auto;
+  margin-top: 0.13em;
+  width: 60%;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fe346e, #ff9900 90%);
+  box-shadow: 0 2px 6px 0 rgba(255, 105, 0, 0.09);
+}
+
+/* Small screen adaptation */
+@media (max-width: 650px) {
+  .nav-list {
+    gap: 0.72rem;
+  }
+  .nav-list li a {
+    font-size: 1rem;
+    padding: 0.46em 0.6em;
+  }
+}

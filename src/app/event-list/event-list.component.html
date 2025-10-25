@@ -1,0 +1,18 @@
+<div class="event-grid">
+  <div *ngFor="let event of events" class="event-card" (click)="goToBooking(event)">
+    <div class="img-wrap">
+      <img [src]="event.img" alt="{{ event.title }}" class="card-img" />
+    </div>
+    <div class="event-details">
+      <h3>{{ event.title }}</h3>
+      <p class="date">{{ event.date }}</p>
+      <p class="location">{{ event.location }}</p>
+      <p class="amount" [ngClass]="{'free': event.amount.toLowerCase() === 'free'}">
+        {{ event.amount }}
+      </p>
+      <button class="event-action" (click)="goToBooking(event); $event.stopPropagation()">
+        Book Tickets Now
+      </button>
+    </div>
+  </div>
+</div>
